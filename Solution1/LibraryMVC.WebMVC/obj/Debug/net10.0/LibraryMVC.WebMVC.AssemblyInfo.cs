@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LibraryMVC.WebMVC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+334ed95c94b6c4f9a58624a2245973454739a650")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8940cc8f3909b49871e3edd06221affcd85ed503")]
 [assembly: System.Reflection.AssemblyProductAttribute("LibraryMVC.WebMVC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LibraryMVC.WebMVC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
