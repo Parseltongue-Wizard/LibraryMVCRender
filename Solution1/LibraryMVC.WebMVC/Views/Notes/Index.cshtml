@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Нотатки";
+}
+
+@section Head {
+    <link rel="stylesheet" href="~/css/markdown-editor.css" asp-append-version="true" />
+}
+
+<div class="md-page">
+    <div class="md-intro">
+        <h2>Нотатки</h2>
+        <p class="text-muted mb-0">
+            Динамічний Markdown-редактор. Документ — це неявний список блоків: абзац, заголовок
+            або пункт списку. Enter додає наступний елемент, Backspace на порожньому блоці прибирає його.
+            Текст сам записується в localStorage і відновлюється після закриття браузера.
+        </p>
+    </div>
+
+    <div id="md-app" class="md-app" data-mode="edit">
+        <div class="md-toolbar">
+            <div class="md-modes" role="group" aria-label="Режим перегляду">
+                <button type="button" class="btn btn-sm btn-library" data-mode="edit" aria-pressed="true">Редактор</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-mode="preview" aria-pressed="false">Перегляд</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-mode="source" aria-pressed="false">Markdown</button>
+            </div>
+            <div class="md-toolbar-actions">
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="md-undo">Скасувати</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="md-redo">Повторити</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="md-copy">Копіювати</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="md-download">Завантажити</button>
+                <button type="button" class="btn btn-sm btn-outline-danger" id="md-clear">Очистити</button>
+            </div>
+        </div>
+        <p id="md-status" class="md-status" role="status"></p>
+
+        <article class="md-paper" id="md-paper">
+            <div id="md-title" class="md-title is-empty" contenteditable="true" role="textbox" aria-label="Назва нотатки" data-placeholder="Без назви" spellcheck="true"></div>
+            <ul id="md-blocks" class="md-blocks" aria-label="Блоки нотатки"></ul>
+        </article>
+        <div id="md-preview" class="md-preview md-paper" aria-label="Перегляд нотатки"></div>
+        <pre id="md-source" class="md-source md-paper" aria-label="Вихідний Markdown"></pre>
+            <p class="md-hint">
+            Enter — новий блок, Shift+Enter — новий рядок, Backspace на початку — злити або прибрати.
+            «/» відкриває тип блоку. На початку блока: #, ##, ###, -, 1. і &gt;.
+            Щоб змінити порядок, потягніть маркер ⠿ зліва від блока (Esc скасовує) або натисніть Alt+↑ / Alt+↓.
+            Новий порядок зберігається автоматично.
+        </p>
+    </div>
+</div>
+
+<div id="md-slash" class="md-menu d-none" role="listbox" aria-label="Тип блоку"></div>
+<div id="md-block-menu" class="md-menu d-none" role="menu" aria-label="Дії з блоком"></div>
+
+@section Scripts {
+    <script src="~/js/markdown-editor.js" asp-append-version="true"></script>
+}
